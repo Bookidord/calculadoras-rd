@@ -44,11 +44,11 @@
     if (modo === "pc") {
       pre = conDias >= 12 ? 28 : conDias > 6 ? 14 : conDias >= 3 ? 7 : 0;
       if (totalMeses >= 12) {
-        // Art. 80: 21 días por año hasta 5 años; 5 años o más, 23 días por CADA año. La fracción mayor de 3 meses, por los ordinales 1 y 2.
-        ces = an.anos * (an.anos >= 5 ? 23 : 21) + (fraccion > 6 ? 13 : fraccion > 3 ? 6 : 0);
+        // Art. 80: 21 días por año hasta 5 años; 5 años o más, 23 días por CADA año. La fracción mayor de 3 meses, por los ordinales 1 y 2 (6 meses exactos: ordinal 2, lo más favorable).
+        ces = an.anos * (an.anos >= 5 ? 23 : 21) + (fraccion >= 6 ? 13 : fraccion > 3 ? 6 : 0);
       } else ces = totalMeses >= 6 ? 13 : totalMeses >= 3 ? 6 : 0;
     } else if (modo === "ae") {
-      if (totalMeses >= 12) asi = an.anos * 15 + (fraccion > 6 ? 10 : fraccion > 3 ? 5 : 0);
+      if (totalMeses >= 12) asi = an.anos * 15 + (fraccion >= 6 ? 10 : fraccion > 3 ? 5 : 0);
       else asi = totalMeses >= 6 ? 10 : totalMeses >= 3 ? 5 : 0;
     }
     var vac;
